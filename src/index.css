@@ -13,24 +13,24 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   color-scheme: light;
-  --bg: #f5f9f7;
+  --bg: #f4f8ff;
   --panel: #ffffff;
   --panel-raised: #edf5f1;
   --surface: #ffffff;
   --surface-raised: #eff6f2;
-  --ink: #19352f;
-  --muted: #526a63;
-  --faint: #71847d;
-  --line: rgba(28, 67, 57, 0.15);
-  --line-strong: rgba(20, 119, 101, 0.42);
-  --violet: #147765;
-  --violet-bright: #126a5b;
-  --cyan: #b75035;
-  --green: #24734f;
-  --accent-soft: rgba(20, 119, 101, 0.08);
-  --accent-shadow: rgba(20, 119, 101, 0.14);
-  --glow-primary: rgba(20, 119, 101, 0.08);
-  --glow-secondary: rgba(183, 80, 53, 0.07);
+  --ink: #17283f;
+  --muted: #526682;
+  --faint: #6e7f98;
+  --line: rgba(37, 99, 235, 0.16);
+  --line-strong: rgba(37, 99, 235, 0.42);
+  --violet: #2563eb;
+  --violet-bright: #1d4ed8;
+  --cyan: #0ea5e9;
+  --green: #15803d;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-shadow: rgba(37, 99, 235, 0.14);
+  --glow-primary: rgba(37, 99, 235, 0.08);
+  --glow-secondary: rgba(14, 165, 233, 0.07);
   --header-surface: rgba(255, 255, 255, 0.88);
   --input-bg: #ffffff;
   --button-ink: #ffffff;
@@ -53,12 +53,12 @@ body {
   background:
     radial-gradient(
       ellipse at 50% -20%,
-      rgba(64, 64, 142, 0.34),
+      rgba(37, 99, 235, 0.14),
       transparent 48%
     ),
     radial-gradient(
         circle at 1px 1px,
-        rgba(153, 173, 225, 0.08) 1px,
+        rgba(37, 99, 235, 0.09) 1px,
         transparent 0
       )
       0 0 / 28px 28px,
@@ -447,7 +447,7 @@ img {
 .project-visual {
   background:
     linear-gradient(120deg, rgba(9, 16, 33, 0.08), rgba(7, 11, 27, 0.25)),
-    url("./assets/cyber%20Honey%20pot.jpeg") center 46% / cover;
+    url("./assets/honey_pot.png") center 46% / cover;
 }
 
 /* About */
@@ -1438,6 +1438,61 @@ img {
   .case-study-sidebar section {
     margin-top: 0;
   }
+}
+
+:root[data-theme="light"] .experience-card,
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .education-entry article,
+:root[data-theme="light"] .education-notes,
+:root[data-theme="light"] .contact-form,
+:root[data-theme="light"] .terminal-panel,
+:root[data-theme="light"] .skill-tile {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+:root[data-theme="light"] .contact-details a,
+:root[data-theme="light"] .contact-form label,
+:root[data-theme="light"] .contact-form input,
+:root[data-theme="light"] .contact-form select,
+:root[data-theme="light"] .contact-form textarea {
+  color: var(--ink);
+  background: var(--input-bg);
+}
+
+:root[data-theme="light"] .button-quiet {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:root[data-theme="light"] .card-button {
+  border-color: var(--violet-bright);
+  background: var(--violet-bright);
+}
+
+.project-card-image {
+  width: 100%;
+  height: 118px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--surface-raised);
+}
+
+.contact-icon-image,
+.social-links img,
+.connect-icons img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.contact-icon-image {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 
 :root[data-theme="dark"] {

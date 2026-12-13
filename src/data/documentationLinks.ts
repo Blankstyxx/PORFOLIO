@@ -37,8 +37,14 @@ export const documentationLinks: Record<string, string> = {
   MongoDB: "https://www.mongodb.com/docs/manual/",
   Express: "https://expressjs.com/en/starter/installing.html",
   Batch: "https://en.wikibooks.org/wiki/Windows_Batch_Scripting",
-  Security:"https://www.ibm.com/think/topics/cybersecurity",
-  Powershell:"https://en.wikibooks.org/wiki/Windows_Powershell_Scripting"
+  Security: "https://www.ibm.com/think/topics/cybersecurity",
+  Powershell: "https://learn.microsoft.com/powershell/",
+  "Airmon-ng": "https://www.kali.org/tools/aircrack-ng/",
+  Hydra: "https://www.kali.org/tools/hydra/",
+  Gobuster: "https://www.kali.org/tools/gobuster/",
+  Netcat: "https://nmap.org/ncat/",
+  "John the Ripper": "https://www.openwall.com/john/",
+  Postgresql: "https://www.postgresql.org/docs/",
 };
 
 export const getDocumentationLink = (topic: string): string =>

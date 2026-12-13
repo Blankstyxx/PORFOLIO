@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import honeypotImage from "../assets/honey_pot.png";
+import portfolioImage from "../assets/profile2.jpg";
+import cafcoopImage from "../assets/CAFCOOP_IMAGE.png";
+import friendlyImage from "../assets/kali icon.png";
+import usbImage from "../assets/profile.jpg";
 import { getDocumentationLink } from "../data/documentationLinks";
 
 const projects = [
@@ -10,14 +14,16 @@ const projects = [
     category: "Web development",
     tags: ["React", "Tailwind", "TypeScript"],
     link: "https://github.com/Blankstyxx/PORTFOLIO",
+    image: portfolioImage,
   },
   {
     title: "Cafcoop-LTD Web Application",
     description:
       "A full-stack web application for managing cafcoop cooperative operations.",
     category: "Web development",
-    tags: ["React", "Node.js", "Express", "TypeScript", "MySQL", "MongoDB"],
+    tags: ["React", "Node.js", "Express", "TypeScript", "Postgresql"],
     link: "https://github.com/Blankstyxx/CAFCOOP-LTD",
+    image: cafcoopImage,
   },
   {
     title: "Friendly Beings Web Application",
@@ -26,6 +32,7 @@ const projects = [
     category: "Web development",
     tags: ["HTML", "CSS", "JavaScript"],
     link: "https://github.com/Blankstyxx/Friendly_Beginner_Web_Projects",
+    image: friendlyImage,
   },
   {
     title: "USB-STk",
@@ -34,6 +41,7 @@ const projects = [
     category: "Security research",
     tags: ["Security", "Batch", "Powershell"],
     link: "https://github.com/Blankstyxx/USB-STk",
+    image: usbImage,
   },
 ];
 
@@ -125,6 +133,15 @@ const Project = () => {
         <div className="project-grid">
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.title}>
+              {project.image && (
+                <img
+                  className="project-card-image"
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <a
                 href={project.link}
                 target="_blank"

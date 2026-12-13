@@ -1,4 +1,6 @@
-import { Code2, Mail, Network } from "lucide-react";
+import { Mail } from "lucide-react";
+import githubIcon from "../assets/github.png";
+import linkedinIcon from "../assets/linkined.png";
 
 const Footer = () => {
   return (
@@ -7,10 +9,15 @@ const Footer = () => {
       <span>© {new Date().getFullYear()} Dibaki Miguel Pharell</span>
       <div className="social-links" aria-label="Social links">
         <a href="https://github.com/Blankstyxx" aria-label="GitHub">
-          <Code2 />
+          <img src={githubIcon} alt="" />
         </a>
-        <a href="https://linkedin.com/in/blankstyxx" aria-label="LinkedIn">
-          <Network />
+        <a
+          href="https://www.linkedin.com/in/dibaki-miguel-437b8a2a3"
+          aria-label="LinkedIn"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img src={linkedinIcon} alt="" />
         </a>
         <a href="mailto:pdibaki@gmail.com" aria-label="Email">
           <Mail />

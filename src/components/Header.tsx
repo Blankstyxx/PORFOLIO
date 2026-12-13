@@ -58,7 +58,7 @@ const Header = ({ theme, activeSection, onToggleTheme }: HeaderProps) => {
 
       <a
         className="card-button"
-        href="mailto:pdibaki@gmail.com?subject=Portfolio%20inquiry"
+        href="#contact"
       >
         Contact me
       </a>

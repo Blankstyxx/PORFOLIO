@@ -1,4 +1,7 @@
-import { ArrowRight, Code2, Mail, MapPin, Network, Phone } from "lucide-react";
+import type { FormEvent } from "react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import githubIcon from "../assets/github.png";
+import linkedinIcon from "../assets/linkined.png";
 
 const contacts = [
   {
@@ -23,17 +26,29 @@ const contacts = [
     label: "GitHub",
     value: "github.com/Blankstyxx",
     href: "https://github.com/Blankstyxx",
-    icon: Code2,
+    image: githubIcon,
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/dibaki-miguel-437b8a2a3",
     href: "https://www.linkedin.com/in/dibaki-miguel-437b8a2a3",
-    icon: Network,
+    image: linkedinIcon,
   },
 ];
 
-const Contact = () => (
+const Contact = () => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("Name") ?? "");
+    const email = String(form.get("Email") ?? "");
+    const subject = String(form.get("Subject") ?? "Portfolio inquiry");
+    const message = String(form.get("Message") ?? "");
+    const body = `From: ${name} (${email})\n\n${message}`;
+    window.location.href = `mailto:pdibaki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
   <div className="page-content contact-page" id="contact">
     <section className="page-heading">
       <p className="eyebrow">Start a conversation</p>
@@ -49,9 +64,13 @@ const Contact = () => (
       <div className="contact-details">
         <h2>Get in touch</h2>
         <ul>
-          {contacts.map(({ label, value, href, icon: Icon }) => (
+          {contacts.map(({ label, value, href, icon: Icon, image }) => (
             <li key={label}>
-              <Icon aria-hidden="true" />
+              {image ? (
+                <img className="contact-icon-image" src={image} alt="" aria-hidden="true" />
+              ) : (
+                Icon && <Icon aria-hidden="true" />
+              )}
               <span>
                 <small>{label}</small>
                 <a
@@ -71,6 +90,7 @@ const Contact = () => (
         action="mailto:pdibaki@gmail.com"
         method="post"
         encType="text/plain"
+        onSubmit={handleSubmit}
       >
         <label htmlFor="contact-name">
           Name
@@ -126,10 +146,10 @@ const Contact = () => (
       </div>
       <div className="connect-icons">
         <a href="https://github.com/Blankstyxx" aria-label="GitHub">
-          <Code2 />
+          <img src={githubIcon} alt="" />
         </a>
         <a href="https://www.linkedin.com/in/dibaki-miguel-437b8a2a3" aria-label="LinkedIn">
-          <Network />
+          <img src={linkedinIcon} alt="" />
         </a>
         <a href="mailto:pdibaki@gmail.com" aria-label="Email">
           <Mail />
@@ -137,6 +157,7 @@ const Contact = () => (
       </div>
     </section>
   </div>
-);
+  );
+};
 
 export default Contact;

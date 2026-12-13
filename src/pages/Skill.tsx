@@ -12,7 +12,7 @@ const categories = [
       "Burp Suite",
       "Metasploit",
       "Hydra",
-      "Aircrack-ng",
+      "Airmon-ng",
       "Gobuster",
       "Netcat",
       "John the Ripper",

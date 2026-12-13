@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight, Circle, Download } from "lucide-react";
 import teamImage from "../assets/kali icon.png";
 import project from "../assets/honey_pot.png";
+import cvFile from "../assets/Dibaki_Miguel_Pharell_CV.pdf";
 
 const fullName = "Dibaki Miguel Pharell.";
 const surnameStart = fullName.indexOf("Pharell");
@@ -58,7 +59,7 @@ const Home = () => (
           </a>
           <a
             className="button button-quiet"
-            href="/src/assets/Dibaki_Miguel_Pharell_CV.pdf"
+            href={cvFile}
             download
           >
             <Download aria-hidden="true" /> Download my CV
@@ -78,10 +79,10 @@ const Home = () => (
         </p>
         <ul className="terminal-output terminal-output-skills">
           <li>Penetration Testing</li>
-          <li>networking</li>
-          <li>web_security</li>
-          <li>full_stack</li>
-          <li>problem_solving</li>
+          <li>Networking</li>
+          <li>Web_security</li>
+          <li>Full_stack</li>
+          <li>Problem_solving</li>
         </ul>
         <p className="terminal-command terminal-command-service">
           <span>#</span> systemctl dmp.service

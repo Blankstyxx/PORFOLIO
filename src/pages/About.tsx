@@ -1,6 +1,6 @@
 import { Code2, Network, ShieldCheck, Bug } from "lucide-react";
 import profileImage from "../assets/profile.jpg";
-import teamImage from "../assets/CUIB.jpg";
+import teamImage from "../assets/profile2.jpg";
 
 const interests = [
   { title: "Penetration Testing", icon: Bug },
